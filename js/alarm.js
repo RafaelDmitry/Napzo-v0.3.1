@@ -166,13 +166,14 @@ function update(p, accuracy) {
   $("active").classList.add("ringing");
   pulse();
   alarmTimer = setInterval(pulse, 1300);
+  $("drawer")?.close();
   $("modal").close();
   setSheet(true);
   document.querySelector(".panel").scrollTop = 0;
   document.querySelector(".stopArea").classList.add("ringing");
   $("stop").focus();
 }
-function start(sim) {
+function start(sim, samplePoint = null) {
   if (state !== "idle") return;
   dismissIntro();
   setSheet(true);
@@ -182,7 +183,7 @@ function start(sim) {
   if (sim && !chosen) {
     previewOnly = true;
     viewBeforeDemo = { center: map.getCenter(), zoom: map.getZoom() };
-    placePin(map.getCenter().wrap());
+    placePin(samplePoint || map.getCenter().wrap());
     $("focus").hidden = false;
   }
   const token = ++generation;
@@ -196,7 +197,9 @@ function start(sim) {
   $("badge").textContent = sim ? tr("Simulation", "Simulasi") : tr("GPS active", "GPS aktif");
   $("heading").textContent = sim ? tr("On the way", "Menuju tujuan") : tr("Alarm active", "Alarm aktif");
   $("target").textContent = previewOnly
-    ? tr("Demo destination", "Titik simulasi")
+    ? samplePoint
+      ? tr("Sample stop · Jakarta", "Contoh tujuan · Jakarta")
+      : tr("Demo destination", "Titik simulasi")
     : $("place").textContent;
   $("threshold").textContent = fmt(radius);
   $("kind").textContent = document.querySelector('[data-mode][aria-pressed="true"]').textContent;

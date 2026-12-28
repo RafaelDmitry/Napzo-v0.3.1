@@ -63,10 +63,10 @@ if (!offline) {
 // All destination math stays local. Search requests only contain submitted text.
 const ring = L.circle(goal, {
   radius,
-  color: "#9562ff",
+  color: "#335ccf",
   weight: 2.5,
   dashArray: "7 5",
-  fillColor: "#7952f9",
+  fillColor: "#5875ed",
   fillOpacity: 0.17,
   interactive: false,
 });
@@ -77,7 +77,7 @@ const pin = L.marker(goal, {
     className: "",
     iconSize: [46, 54],
     iconAnchor: [23, 52],
-    html: '<svg class="pin" viewBox="0 0 46 54"><path d="M23 52C20 49 2 33 2 22a21 21 0 1 1 42 0c0 11-18 27-21 30Z" fill="#6439e8" stroke="white" stroke-width="3"/><circle cx="23" cy="22" r="8" fill="white"/></svg><div class="pinlabel" id="pinlabel"></div>',
+    html: '<svg class="pin" viewBox="0 0 46 54"><path d="M23 52C20 49 2 33 2 22a21 21 0 1 1 42 0c0 11-18 27-21 30Z" fill="#ff782e" stroke="#151d39" stroke-width="3"/><circle cx="23" cy="22" r="8" fill="#fff6e1" stroke="#151d39" stroke-width="3"/></svg><div class="pinlabel" id="pinlabel"></div>',
   }),
 });
 const dot = L.marker(goal, {
@@ -98,12 +98,16 @@ function center(extra) {
 }
 function radiusUI() {
   const slider = $("range");
-  const min = Number(slider.min), max = Number(slider.max);
+  const min = Number(slider.min),
+    max = Number(slider.max);
   radius = slider.valueAsNumber;
   ring.setRadius(radius);
   $("value").textContent = fmt(radius);
   slider.style.setProperty("--v", ((radius - min) * 100) / (max - min) + "%");
   slider.setAttribute("aria-valuetext", fmt(radius));
+  document
+    .querySelectorAll("[data-m]")
+    .forEach((btn) => btn.setAttribute("aria-pressed", String(+btn.dataset.m === radius)));
   if ($("pinlabel")) $("pinlabel").textContent = fmt(radius);
 }
 function defaultHint() {
@@ -139,6 +143,21 @@ function choose(p, name = tr("Dropped pin", "Pin pilihan")) {
 }
 
 radiusUI();
+if ($("unpin"))
+  $("unpin").onclick = () => {
+    if (state !== "idle") return;
+    chosen = false;
+    viewRevision++;
+    pin.remove();
+    ring.remove();
+    $("dest").hidden = true;
+    $("focus").hidden = true;
+    $("start").disabled = true;
+    $("place").textContent = $("coords").textContent = "";
+    $("hint").textContent = defaultHint();
+    say();
+    $("query").focus();
+  };
 let pending = null;
 const cache = new Map();
 function closeSearch() {
@@ -302,3 +321,13 @@ $("form").onsubmit = (e) => {
   choose(L.latLng(a));
   $("edit").close();
 };
+
+document.querySelectorAll("[data-m]").forEach(
+  (btn) =>
+    (btn.onclick = () => {
+      if (state !== "idle") return;
+      $("range").value = btn.dataset.m;
+      radiusUI();
+      center();
+    }),
+);

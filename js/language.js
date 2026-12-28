@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const icons = {
+  menu: "M3 6h18M3 12h18M3 18h18",
   search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5",
   pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
   bell: "M5 10a7 7 0 1 1 14 0q0 5 2 7H3q2-2 2-7M10 21h4",
@@ -40,7 +41,7 @@ const icon = (key) =>
   '<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="' + icons[key] + '"/></svg>';
 const defaults = {
   lang: navigator.language?.startsWith("id") ? "id" : "en",
-  theme: "dark",
+  theme: "light",
   radius: 500,
   mode: "sound",
   motion: true,
@@ -72,6 +73,9 @@ function translate() {
   $("lang").querySelector("span").textContent = prefs.lang.toUpperCase();
   $("query").placeholder = tr("Search places worldwide", "Cari tempat di seluruh dunia");
   label($("query"), $("query").placeholder);
+  if ($("unpin")) label($("unpin"), tr("Remove destination", "Hapus tujuan"));
+  if ($("prefs")) label($("prefs"), tr("Settings", "Setelan"));
+  label(document.querySelector(".guideBtn"), tr("Guide", "Cara pakai"));
   const names = {
     here: ["My location", "Lokasiku"],
     plus: ["Zoom in", "Perbesar"],

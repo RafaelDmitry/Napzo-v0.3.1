@@ -108,6 +108,7 @@ function feedback() {
   };
 }
 function confirmStop(leave) {
+  $("drawer")?.close();
   const demo = state === "demo";
   popup(
     demo ? tr("Stop simulation?", "Hentikan simulasi?") : tr("Cancel alarm?", "Batalkan alarm?"),
@@ -268,7 +269,10 @@ function action(key) {
 }
 document.addEventListener("click", (e) => {
   const button = e.target.closest("[data-act]");
-  if (button) action(button.dataset.act);
+  if (button) {
+    $("drawer")?.close();
+    action(button.dataset.act);
+  }
   if (e.target.closest("aside")) dismissIntro();
   if (!e.target.closest("#searchBox") && !e.target.closest("dialog")) closeSearch();
 });
@@ -302,9 +306,44 @@ $("grip").onpointerup = (e) => {
   }
 };
 $("home").onclick = () => {
+  $("drawer")?.close();
   setSheet(true);
   if (chosen || previewOnly) center();
 };
+let previewTrip = false;
+if ($("quickDemo"))
+  $("quickDemo").onclick = () => {
+    popup(
+      tr("Try the alarm", "Coba alarm"),
+      "<p>" +
+        tr(
+          "Watch the blue dot move into the circle. In about 9 seconds your alarm will go off. Check your volume first. This demo doesn’t use GPS.",
+          "Lihat titik biru bergerak memasuki lingkaran. Alarm akan aktif dalam sekitar 9 detik. Cek volume dulu, ya. Demo ini tidak memakai GPS.",
+        ) +
+        '</p><button id="beginDemo" class="primary wide">' +
+        icon("play") +
+        tr("Start demo", "Mulai demo") +
+        "</button>",
+      true,
+    );
+    $("beginDemo").onclick = () => {
+      modal.close();
+      previewTrip = true;
+      location.hash = "app";
+    };
+  };
+document
+  .querySelectorAll("[data-step]")
+  .forEach((el) => (el.onclick = () => guide(Number(el.dataset.step))));
+if ($("openMenu")) $("openMenu").onclick = () => $("drawer").showModal();
+document.querySelectorAll("dialog").forEach((el) =>
+  el.addEventListener("click", (e) => {
+    if (e.target !== el) return;
+    const b = el.getBoundingClientRect();
+    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+      el.close();
+  }),
+);
 function routePage() {
   const app = location.hash === "#app";
   if (!app && state !== "idle") {
@@ -313,6 +352,7 @@ function routePage() {
     return;
   }
   modal.close();
+  $("drawer")?.close();
   $("edit").close();
   closeSearch();
   $("dashboard").hidden = !app;
@@ -329,7 +369,13 @@ function routePage() {
     map.invalidateSize({ animate: false });
     applyDefaults();
     $("intro").hidden = prefs.guide;
-    locate(true);
+    if (previewTrip) {
+      previewTrip = false;
+      $("intro").hidden = true;
+      if (mode === "vibe" && !navigator.vibrate) document.querySelector('[data-mode="sound"]').click();
+      // A city sample lets a first-time visitor try the alarm without sharing GPS.
+      start(true, L.latLng(-6.17539, 106.82715));
+    } else locate(true);
   } else {
     generation++;
     silence();
