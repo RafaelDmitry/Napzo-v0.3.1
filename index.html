@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100e25" />
+    <meta
+      name="description"
+      content="Set a location alarm for your next stop with Napzo. Rest easy. Arrive awake."
+    />
+    <title>Napzo · Rest easy. Arrive awake.</title>
+    <link rel="icon" href="assets/logo.svg" />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#" aria-label="Napzo">
+        <img src="assets/logo.svg" alt="" />
+        Napzo
+      </a>
+      <div class="tools">
+        <button data-act="guide" class="guideBtn">
+          <i data-i="book"></i>
+          <span data-idn="Cara pakai">Guide</span>
+        </button>
+        <button id="lang">
+          <i data-i="globe"></i>
+          <span>EN</span>
+        </button>
+        <button id="theme"></button>
+        <button data-act="login" class="sign">
+          <b>G</b>
+          <span data-idn="Masuk">Sign in</span>
+        </button>
+      </div>
+    </header>
+    <section id="landing">
+      <main class="hub">
+        <div class="zozo sleep" role="img" aria-label="Zozo">
+          <em>✦</em>
+          <em>✦</em>
+        </div>
+        <h1>Napzo</h1>
+        <p class="slogan">Rest easy. Arrive awake.</p>
+        <div class="actions">
+          <a class="card primary" href="#app" id="openApp">
+            <i data-i="globe"></i>
+            Open in Browser
+            <i data-i="arrow"></i>
+          </a>
+          <button class="card" data-act="download">
+            <i data-i="download"></i>
+            <span data-idn="Unduh Aplikasi">Download App</span>
+            <i data-i="chevron"></i>
+          </button>
+          <div class="divider"><span>✦</span></div>
+          <button class="card" data-act="feedback">
+            <i data-i="chat"></i>
+            <span data-idn="Kirim Masukan">Feedback</span>
+            <i data-i="chevron"></i>
+          </button>
+          <button class="card" data-act="donate">
+            <i data-i="heart"></i>
+            <span data-idn="Dukung Kami">Support Us</span>
+            <i data-i="chevron"></i>
+          </button>
+        </div>
+      </main>
+      <footer>
+        <div>
+          <button data-act="github">GitHub</button>
+          <button data-act="linkedin">LinkedIn</button>
+          <button data-act="privacy" data-idn="Privasi">Privacy</button>
+          <button data-act="terms" data-idn="Ketentuan">Terms</button>
+        </div>
+        <small>© 2026 Napzo &nbsp; · &nbsp; v0.3</small>
+      </footer>
+    </section>
+    <section id="dashboard" hidden>
+      <nav>
+        <button id="home" aria-current="page">
+          <i data-i="home"></i>
+          <span data-idn="Beranda">Home</span>
+        </button>
+        <button data-act="saved">
+          <i data-i="save"></i>
+          <span data-idn="Simpan">Saved</span>
+        </button>
+        <button data-act="activity">
+          <i data-i="chart"></i>
+          <span data-idn="Aktivitas">Activity</span>
+        </button>
+        <button data-act="explore">
+          <i data-i="compass"></i>
+          <span data-idn="Jelajah">Explore</span>
+        </button>
+        <button data-act="profile">
+          <i data-i="user"></i>
+          <span data-idn="Profil">Profile</span>
+        </button>
+        <button data-act="settings">
+          <i data-i="settings"></i>
+          <span data-idn="Setelan">Settings</span>
+        </button>
+      </nav>
+      <div class="stage">
+        <div id="map"></div>
+        <div class="mapNote">
+          <div>
+            <i data-i="loc"></i>
+            <span id="hint" role="status"></span>
+          </div>
+          <small id="tileNote" hidden></small>
+        </div>
+        <div class="mapTools">
+          <button id="focus" hidden><i data-i="pin"></i></button>
+          <button id="here"><i data-i="loc"></i></button>
+          <button id="plus"><i data-i="plus"></i></button>
+          <button id="minus"><i data-i="minus"></i></button>
+        </div>
+      </div>
+      <aside>
+        <button id="grip" aria-expanded="true"></button>
+        <div class="panel">
+          <section id="setup">
+            <div class="line title">
+              <h2 data-idn="Alarm lokasi">Location alarm</h2>
+              <button id="help" data-act="guide"><i data-i="help"></i></button>
+            </div>
+            <div id="searchBox">
+              <form id="searchForm">
+                <input id="query" type="search" maxlength="180" autocomplete="off" required />
+                <button id="search"><i data-i="search"></i></button>
+              </form>
+              <div id="answers" hidden>
+                <div class="line">
+                  <small id="searchStatus" role="status"></small>
+                  <button id="dismiss"><i data-i="x"></i></button>
+                </div>
+                <div id="hits"></div>
+                <small class="source">
+                  Photon · ©
+                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+                    OpenStreetMap
+                  </a>
+                </small>
+              </div>
+            </div>
+            <div class="line hintRow">
+              <small data-idn="Atau ketuk peta">Or tap the map</small>
+              <button id="manual">
+                <i data-i="edit"></i>
+                <span data-idn="Koordinat">Coordinates</span>
+              </button>
+            </div>
+            <button id="dest" hidden>
+              <i data-i="pin"></i>
+              <span>
+                <strong id="place"></strong>
+                <small id="coords"></small>
+              </span>
+              <i data-i="edit"></i>
+            </button>
+            <h3 data-idn="Pemicu alarm">Alarm trigger</h3>
+            <div class="segments triggers">
+              <button class="selected">
+                <i data-i="radius"></i>
+                Radius
+              </button>
+              <button data-act="route">
+                <i data-i="route"></i>
+                <span data-idn="Rute">Route</span>
+                <i data-i="lock"></i>
+              </button>
+              <button data-act="time">
+                <i data-i="time"></i>
+                <span data-idn="Waktu">Time</span>
+                <i data-i="lock"></i>
+              </button>
+            </div>
+            <div class="line sectionTitle">
+              <label for="range" data-idn="Radius alarm">Wake-up radius</label>
+              <output id="value" for="range"></output>
+            </div>
+            <input id="range" type="range" min="100" max="3000" step="50" value="500" />
+            <div class="line">
+              <small>100 m</small>
+              <small>3 km</small>
+            </div>
+            <div class="line sectionTitle">
+              <span data-idn="Mode alarm">Alarm mode</span>
+              <button id="test">
+                <i data-i="play"></i>
+                <span data-idn="Tes alarm">Test alarm</span>
+              </button>
+            </div>
+            <div class="segments">
+              <button data-mode="sound" aria-pressed="true">
+                <i data-i="sound"></i>
+                <span data-idn="Suara">Sound</span>
+              </button>
+              <button data-mode="vibe" aria-pressed="false">
+                <i data-i="vibe"></i>
+                <span data-idn="Getar">Vibrate</span>
+              </button>
+              <button data-mode="both" aria-pressed="false">
+                <i data-i="both"></i>
+                <span data-idn="Keduanya">Both</span>
+              </button>
+            </div>
+            <div class="notice">
+              <i data-i="info"></i>
+              <small
+                data-idn="Biarkan tab terbuka dan layar menyala. GPS dan alarm bisa terhenti di latar belakang."
+              >
+                Keep this tab visible and your screen on. GPS and audio may pause in the background.
+              </small>
+            </div>
+          </section>
+          <section id="active" hidden>
+            <div id="badge"></div>
+            <div class="zozo serious"></div>
+            <h2 id="heading" role="status"></h2>
+            <strong id="target"></strong>
+            <div id="distance"></div>
+            <small id="detail"></small>
+            <div class="line specs">
+              <span>
+                <i data-i="radius"></i>
+                <b id="threshold"></b>
+              </span>
+              <span>
+                <i data-i="bell"></i>
+                <b id="kind"></b>
+              </span>
+            </div>
+            <small data-idn="Biarkan tab terlihat dan layar menyala.">
+              Keep this tab visible and your screen on.
+            </small>
+          </section>
+          <div id="msg" role="alert" hidden></div>
+        </div>
+        <div class="stopArea" hidden><button class="wide primary" id="stop"></button></div>
+        <div class="alarmButtons">
+          <button class="primary wide" id="start" disabled>
+            <i data-i="bell"></i>
+            <span data-idn="Aktifkan alarm">Activate alarm</span>
+          </button>
+          <button class="wide soft" id="demo">
+            <i data-i="play"></i>
+            <span data-idn="Simulasi">Simulation</span>
+          </button>
+        </div>
+      </aside>
+      <div id="intro" hidden>
+        <button class="closePrompt" data-act="skip"><i data-i="x"></i></button>
+        <div class="zozo friendly"></div>
+        <div>
+          <strong data-idn="Hai, aku Zozo!">Hi, I’m Zozo!</strong>
+          <p data-idn="Ketuk Cara pakai untuk mulai.">Tap Guide to get started.</p>
+          <button class="primary" data-act="guide">
+            <i data-i="book"></i>
+            <span data-idn="Cara pakai">Guide</span>
+          </button>
+          <button data-act="skip" data-idn="Lewati">Skip</button>
+        </div>
+      </div>
+    </section>
+    <dialog id="edit">
+      <button class="close"><i data-i="x"></i></button>
+      <h2 data-idn="Masukkan koordinat">Enter coordinates</h2>
+      <form id="form">
+        <label for="input" data-idn="Lintang, bujur">Latitude, longitude</label>
+        <input id="input" placeholder="-6.17539, 106.82715" required />
+        <p
+          id="error"
+          role="alert"
+          hidden
+          data-idn="Masukkan lintang −85 s.d. 85 dan bujur −180 s.d. 180, pisahkan dengan koma."
+        >
+          Enter latitude −85 to 85 and longitude −180 to 180, separated by a comma.
+        </p>
+        <button class="primary wide" data-idn="Pasang pin">Drop pin</button>
+      </form>
+    </dialog>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <button class="close"><i data-i="x"></i></button>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/alarm.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/onboarding.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
