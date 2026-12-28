@@ -17,7 +17,6 @@ function themeUI() {
   const light = prefs.theme === "light" || (prefs.theme === "system" && systemLight.matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
   document.documentElement.classList.toggle("still", !prefs.motion);
-  document.querySelector('meta[name="theme-color"]').content = light ? "#fcf8ee" : "#101b31";
   $("theme").innerHTML = icon(light ? "moon" : "sun");
   label($("theme"), light ? tr("Dark theme", "Tema gelap") : tr("Light theme", "Tema terang"));
 }
