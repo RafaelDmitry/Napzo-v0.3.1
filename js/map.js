@@ -97,11 +97,13 @@ function center(extra) {
   map.fitBounds(b, { padding: [45, Math.min(78, map.getSize().y * 0.24)], maxZoom: 18, animate: false });
 }
 function radiusUI() {
-  radius = Number($("range").value);
+  const slider = $("range");
+  const min = Number(slider.min), max = Number(slider.max);
+  radius = slider.valueAsNumber;
   ring.setRadius(radius);
   $("value").textContent = fmt(radius);
-  $("range").style.setProperty("--v", (radius - 100) / 29 + "%");
-  $("range").setAttribute("aria-valuetext", fmt(radius));
+  slider.style.setProperty("--v", ((radius - min) * 100) / (max - min) + "%");
+  slider.setAttribute("aria-valuetext", fmt(radius));
   if ($("pinlabel")) $("pinlabel").textContent = fmt(radius);
 }
 function defaultHint() {

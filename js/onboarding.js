@@ -24,8 +24,8 @@ function guide(n = 0) {
     [
       tr("Make it yours", "Atur alarmmu"),
       tr(
-        "Choose a radius from 100 m to 3 km. It measures straight-line distance. Pick sound, vibration or both. Test your volume and earbuds first.",
-        "Pilih radius 100 m sampai 3 km. Radius memakai jarak garis lurus. Pilih suara, getar, atau keduanya. Tes dulu volume dan TWS kamu.",
+        "Choose a radius from 100 m to 5 km. It measures straight-line distance. Pick sound, vibration or both. Test your volume and earbuds first.",
+        "Pilih radius 100 m sampai 5 km. Radius memakai jarak garis lurus. Pilih suara, getar, atau keduanya. Tes dulu volume dan TWS kamu.",
       ),
     ],
     [

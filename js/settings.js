@@ -81,7 +81,7 @@ function settings() {
 <label>${tr("Theme", "Tema")}<select name="theme">${options({ dark: tr("Dark", "Gelap"), light: tr("Light", "Terang"), system: tr("System", "Sistem") }, prefs.theme)}</select></label>
 <label>${tr("Language", "Bahasa")}<select name="lang" ${busy ? "disabled" : ""}>${options({ en: "English", id: "Bahasa Indonesia" }, prefs.lang)}</select></label>
 <label>${tr("Default alarm mode", "Mode alarm bawaan")}<select name="mode">${options({ sound: tr("Sound", "Suara"), vibe: tr("Vibrate", "Getar"), both: tr("Both", "Keduanya") }, prefs.mode)}</select></label>
-<label>${tr("Default radius", "Radius bawaan")} <output id="savedRadius">${fmt(prefs.radius)}</output><input type="range" name="radius" min="100" max="3000" step="50" value="${prefs.radius}"></label>
+<label>${tr("Default radius", "Radius bawaan")} <output id="savedRadius">${fmt(prefs.radius)}</output><input type="range" name="radius" min="${$("range").min}" max="${$("range").max}" step="${$("range").step}" value="${prefs.radius}"></label>
 <label class="check"><input type="checkbox" name="motion" ${prefs.motion ? "checked" : ""}>${tr("Animations", "Animasi")}</label>
 <small>${tr("Defaults apply when you reopen the dashboard.", "Setelan bawaan berlaku saat dashboard dibuka kembali.")}</small>
 <button class="primary wide">${tr("Save settings", "Simpan setelan")}</button>
