@@ -1,5 +1,10 @@
 # Catatan versi
 
+## 29 Desember 2026 · Pembaruan radius
+
+- Batas maksimum radius alarm dan setelan bawaan naik dari 3 km menjadi 5 km. Batas minimum tetap 100 m dengan langkah 50 m.
+- Tampilan slider mengikuti rentang yang dipilih. Pengaturan radius yang tersimpan tetap berlaku.
+
 ## Napzo v0.3 · 28 Desember 2026
 
 - Transisi dari WakePoint ke Napzo dengan logo pin burung hantu dan slogan “Rest easy. Arrive awake.”

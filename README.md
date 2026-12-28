@@ -27,7 +27,7 @@ Peta jalan membutuhkan internet dan situs yang disajikan melalui HTTP atau HTTPS
 
 - Izinkan akses lokasi agar peta menuju titik biru. Jika ditolak, pencarian, pin, koordinat dan simulasi masih dapat digunakan.
 - Ketik nama tempat atau alamat, tekan Enter atau kaca pembesar, lalu pilih hasil. Tambahkan kota atau negara jika perlu. Kamu juga bisa mengetuk peta atau memasukkan koordinat desimal seperti `-6.17539, 106.82715`.
-- Geser radius dari 100 m sampai 3 km dengan langkah 50 m. Lingkaran menunjukkan **jarak garis lurus**. Jalan berbelok bisa membuat sisa perjalanan lebih panjang.
+- Geser radius dari 100 m sampai 5 km dengan langkah 50 m. Lingkaran menunjukkan **jarak garis lurus**. Jalan berbelok bisa membuat sisa perjalanan lebih panjang.
 - Pilih Suara, Getar, atau Keduanya. Gunakan **Tes alarm**. Jika memakai TWS, cek langsung keluaran audio perangkat. Napzo tidak memaksa pemilihan speaker.
 - Tekan **Aktifkan alarm**. Saat jarak dan angka ketidakpastian GPS sama-sama tidak melebihi radius, alarm dipicu. Jika sejak awal sudah masuk radius, alarm bisa langsung berbunyi.
 - Biarkan tab terlihat dan layar menyala. Napzo mencoba mempertahankan layar aktif jika browser mendukungnya. GPS, audio dan getaran dapat tertunda atau terhenti di latar belakang. Gunakan cadangan untuk pemberhentian penting.
