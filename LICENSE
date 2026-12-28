@@ -6,6 +6,8 @@ for the original application code or branding.
 
 Third-party components retain their own licenses:
 - Leaflet: vendor/leaflet/LICENSE
+- DM Sans: assets/dm-sans-LICENSE.txt
+- Bricolage Grotesque: assets/bricolage-grotesque-LICENSE.txt
 - Nunito: assets/nunito-LICENSE.txt
 - Fredoka: assets/fredoka-LICENSE.txt
 

@@ -1,10 +1,14 @@
-<p align="center"><img src="assets/logo.svg" alt="Napzo" width="70"></p>
+<p align="center"><img src="assets/zozo.svg" alt="Napzo" width="70"></p>
 
 # Napzo v0.3
 
 **Rest easy. Arrive awake.**
 
 Napzo adalah alarm lokasi untuk penumpang. Pilih tujuan, atur radius, lalu uji suara atau getaran. Zozo, burung hantu ungu, akan memandu perjalanan pertamamu.
+
+[Buka Napzo](https://rafaeldmitry.github.io/Napzo/) · [Langsung ke peta](https://rafaeldmitry.github.io/Napzo/#app)
+
+Beranda menyediakan tiga langkah interaktif dan tombol **Coba demo** untuk mencoba alarm tanpa GPS. Buka **Open in Browser** untuk memasang alarm sendiri. Pilih jarak cepat atau geser slider, lalu pilih mode dan tes alarm. Menu **Pemicu alarm** memuat penjelasan rute dan waktu tiba yang masih direncanakan.
 
 ## Mulai di laptop
 
@@ -48,7 +52,7 @@ Peta jalan membutuhkan internet dan situs yang disajikan melalui HTTP atau HTTPS
 
 ## Menyesuaikan tautan
 
-Edit `js/config.js`. Gunakan hanya URL publik HTTPS. `github` saat ini menuju profil RafaelDmitry. Isi `linkedin`, `direct`, `googlePlay`, `appleStore`, `saweria`, `trakteer`, `kofi`, `paypal`, dan `qris` hanya setelah alamatnya siap. Untuk QRIS masukkan tautan halaman pembayaran resmi. Tidak ada pemrosesan transaksi di situs ini.
+Edit `js/config.js`. Gunakan hanya URL publik HTTPS. `github` saat ini menuju repositori Napzo. Isi `linkedin`, `direct`, `googlePlay`, `appleStore`, `saweria`, `trakteer`, `kofi`, `paypal`, dan `qris` hanya setelah alamatnya siap. Untuk QRIS masukkan tautan halaman pembayaran resmi. Tidak ada pemrosesan transaksi di situs ini.
 
 ## Struktur proyek
 
@@ -57,10 +61,10 @@ Edit `js/config.js`. Gunakan hanya URL publik HTTPS. `github` saat ini menuju pr
 - `js/map.js` mengatur Leaflet, pencarian dan pemilihan tujuan.
 - `js/location.js` dan `js/alarm.js` menangani GPS, status pemantauan, simulasi serta audio dan getaran.
 - `js/language.js`, `js/settings.js`, `js/onboarding.js` dan `js/app.js` mengatur bahasa, preferensi dan interaksi tampilan.
-- `assets/` memuat logo, Zozo, latar malam dan font lokal. `vendor/leaflet/` memuat Leaflet 1.9.4 dan lisensinya.
+- `assets/` memuat logo, Zozo, ilustrasi perjalanan, latar versi awal dan font lokal. `vendor/leaflet/` memuat Leaflet 1.9.4 dan lisensinya.
 
 ## Kredit dan penggunaan layanan
 
 Peta © [kontributor OpenStreetMap](https://www.openstreetmap.org/copyright). Pencarian menggunakan [Photon](https://photon.komoot.io/). Periksa [kebijakan tile OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) dan [informasi server Photon](https://github.com/komoot/photon) sebelum memperluas penggunaan. Permintaan pencarian hanya dijalankan saat dikirim pengguna. Untuk penggunaan berskala besar siapkan infrastruktur yang memadai.
 
-Leaflet memakai BSD-2-Clause. Font Nunito dan Fredoka memakai SIL Open Font License. Lisensi masing-masing disertakan. Logo dan ilustrasi Zozo dikembangkan untuk Napzo dengan bantuan AI. Lihat juga [keamanan dan privasi](SECURITY.md) dan [catatan versi](CHANGELOG.md).
+Leaflet memakai BSD-2-Clause. Font DM Sans, Bricolage Grotesque, Nunito dan Fredoka memakai SIL Open Font License. Lisensi masing-masing disertakan. Logo dan ilustrasi Zozo dikembangkan untuk Napzo dengan bantuan AI. Lihat juga [keamanan dan privasi](SECURITY.md) dan [catatan versi](CHANGELOG.md).

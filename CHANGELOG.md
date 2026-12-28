@@ -1,5 +1,11 @@
 # Catatan versi
 
+## 29 Desember 2026 · Tampilan perjalanan
+
+- Beranda dengan ilustrasi Zozo bergaya cetak, panduan interaktif dan demo tanpa GPS.
+- Tata letak peta baru, pilihan radius cepat, kontrol untuk menghapus pin dan menu sekunder.
+- Empat ilustrasi Zozo untuk beranda, panduan, pemantauan dan alarm berbunyi. Tema terang untuk kunjungan pertama. Preferensi lama tetap dipakai.
+
 ## 29 Desember 2026 · Pembaruan radius
 
 - Batas maksimum radius alarm dan setelan bawaan naik dari 3 km menjadi 5 km. Batas minimum tetap 100 m dengan langkah 50 m.
